@@ -3132,7 +3132,7 @@ app.post('/api/pty/:sessionId/upload-image',
     const filename = req.headers['x-filename'] || 'image.png';
     const contentType = req.headers['content-type'] || 'image/png';
 
-    if (!req.body || req.body.length === 0) {
+    if (!req.body || !Buffer.isBuffer(req.body) || req.body.length === 0) {
       return res.status(400).json({ error: 'No image data received' });
     }
 
